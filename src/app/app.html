@@ -1,0 +1,16 @@
+<div class="contenedor-bunker">
+  <h1>📟 Z-0 OPS: MANTENIMIENTO</h1>
+
+  <div class="panel-control">
+    <input [(ngModel)]="nuevaTarea" placeholder="Nueva orden de reparación..." (keyup.enter)="agregarTarea()">
+    <button (click)="agregarTarea()">REGISTRAR</button>
+  </div>
+
+  <div class="lista-tareas">
+    @for (tarea of tareas; track tarea.id) {
+      <app-task [task]="tarea" (deleteClick)="borrarTarea($event)" (completeClick)="cambiarEstado(tarea)"></app-task>
+      } @empty {
+      <p class="sistema-ok">🟢 SISTEMAS NOMINALES. SIN TAREAS PENDIENTES.</p>
+    }
+  </div>
+</div>
